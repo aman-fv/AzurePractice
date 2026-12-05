@@ -4,7 +4,7 @@ using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Logging;
 
-namespace AzurePractice.Functions.Core;
+namespace AzurePractice.Functions.Core.AzFunctions;
 
 public class HttpFunctions
 {
