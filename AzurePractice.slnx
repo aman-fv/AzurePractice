@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/01-BasicFunctions/">
+    <Project Path="src/01-BasicFunctions/AzurePractice.Functions.Core/AzurePractice.Functions.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/02-StorageAndMessaging/">
+    <Project Path="src/02-StorageAndMessaging/AzurePractice.Functions.Blobs/AzurePractice.Functions.Blobs.csproj" />
+    <Project Path="src/02-StorageAndMessaging/AzurePractice.Functions.EventHubs/AzurePractice.Functions.EventHubs.csproj" />
+  </Folder>
+  <Folder Name="/src/03-Orchestration/">
+    <Project Path="src/03-Orchestration/AzurePractice.Functions.Durable/AzurePractice.Functions.Durable.csproj" />
+  </Folder>
+  <Folder Name="/src/04-Shared/">
+    <Project Path="src/04-Shared/AzurePractice.Shared/AzurePractice.Shared.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "AzurePractice.Functions.Blobs": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7002",
+      "launchBrowser": false
+    }
+  }
+}
