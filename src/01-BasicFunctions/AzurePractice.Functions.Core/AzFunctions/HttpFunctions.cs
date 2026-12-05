@@ -1,3 +1,6 @@
+using AzurePractice.Shared.Dtos;
+using AzurePractice.Shared.Helpers;
+using AzurePractice.Shared.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
@@ -37,5 +40,33 @@ public class HttpFunctions
             message = "POST received",
             body = requestBody
         });
+    }
+
+    [Function("HttpGet")]
+    public IActionResult Get(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "hello")] HttpRequest req)
+    {
+        var name = req.Query["name"].ToString();
+        _logger.LogInformation("HttpGet called with name={Name}", name);
+
+        var greeting = string.IsNullOrWhiteSpace(name) ? "Hello from Azure Functions!" : $"Hello, {name}!";
+        return new OkObjectResult(ApiResponse<string>.Ok(greeting));
+    }
+
+    [Function("HttpPostOrder")]
+    public async Task<IActionResult> PostOrder(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "orders")] HttpRequest req)
+    {
+        using var reader = new StreamReader(req.Body);
+        var body = await reader.ReadToEndAsync();
+
+        var order = JsonHelper.Deserialize<OrderMessage>(body);
+        if (order is null || string.IsNullOrWhiteSpace(order.CustomerId))
+        {
+            return new BadRequestObjectResult(ApiResponse<OrderMessage>.Fail("Invalid order payload."));
+        }
+
+        _logger.LogInformation("Received order {OrderId} for customer {CustomerId}", order.OrderId, order.CustomerId);
+        return new OkObjectResult(ApiResponse<OrderMessage>.Ok(order, "Order accepted."));
     }
 }

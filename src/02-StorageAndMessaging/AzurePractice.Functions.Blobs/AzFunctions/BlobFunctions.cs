@@ -1,7 +1,7 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 
-namespace AzurePractice.Functions.Core.AzFunctions;
+namespace AzurePractice.Functions.Blobs.AzFunctions;
 
 public class BlobFunctions
 {
