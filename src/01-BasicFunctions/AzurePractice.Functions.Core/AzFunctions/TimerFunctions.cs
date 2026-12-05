@@ -23,10 +23,10 @@ public class TimerFunctions
         }
     }
 
-    [Function("EveryMinuteTimer")]
-    public void EveryMinuteTimer([TimerTrigger("0 */1 * * * *")] TimerInfo timer)
-    {
-        _logger.LogInformation("Timer executed at {Now:O}. Next run: {Next:O}",
-            DateTimeOffset.UtcNow, timer.ScheduleStatus?.Next);
-    }
+    //[Function("EveryMinuteTimer")]
+    //public void EveryMinuteTimer([TimerTrigger("0 */1 * * * *")] TimerInfo timer)
+    //{
+    //    _logger.LogInformation("Timer executed at {Now:O}. Next run: {Next:O}",
+    //        DateTimeOffset.UtcNow, timer.ScheduleStatus?.Next);
+    //}
 }
